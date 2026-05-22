@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-brand-black font-heebo text-white;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (min-width: 768px) {
+    input,
+    select,
+    textarea {
+      font-size: inherit;
+    }
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffd700;
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    @apply fixed start-4 top-4 z-[100] -translate-y-[200%] rounded-lg bg-brand-yellow px-4 py-3 text-sm font-bold text-brand-black shadow-lg transition-transform;
+  }
+
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  .skip-link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* קישורים — לא מסתמכים על צבע בלבד (ניגודיות + קו תחתון) */
+  .text-link {
+    @apply underline decoration-2 underline-offset-[3px] transition-colors;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  .text-link:hover,
+  .text-link:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  /* Hero — תמונת iPhone */
+  .hero-iphone-photo {
+    overflow: hidden;
+  }
+
+  .hero-iphone-photo__frame {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-iphone-photo__img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  @media (max-width: 768px) {
+    .hero-iphone-photo__img {
+      object-position: center 38%;
+    }
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow;
+  }
+
+  .pb-safe {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .pt-safe {
+    padding-top: max(0px, env(safe-area-inset-top, 0px));
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

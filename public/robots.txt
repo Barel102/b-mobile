@@ -1,0 +1,13 @@
+# B-Mobile — תיקון סלולר
+# עדכן את כתובת ה-Sitemap לדומיין האמיתי שלך לפני העלאה לאוויר
+
+User-agent: *
+Allow: /
+
+# קבצים סטטיים — מותר לסריקה
+Allow: /assets/
+
+# אין דפים חסומים כרגע
+# Disallow: /admin/
+
+Sitemap: https://b-mobile.co.il/sitemap.xml
